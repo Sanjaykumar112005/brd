@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Happy Birthday!</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#fff8e1,#f0f8ff);margin:0;padding:24px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .card{width:100%;max-width:760px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:20px;text-align:center}
+    h1{margin:6px 0 10px;font-size:26px}
+    p.wish{margin:0 0 18px;color:#333;line-height:1.5;font-size:16px}
+    .carousel{position:relative;background:#fafafa;border-radius:8px;padding:12px;overflow:hidden}
+    .carousel img{width:100%;height:420px;object-fit:cover;border-radius:6px}
+    .controls{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    button{padding:8px 12px;border-radius:8px;border:0;background:#4f8cff;color:#fff;font-weight:600;cursor:pointer}
+    button.ghost{background:#eee;color:#333}
+    .dots{margin-top:10px;display:flex;gap:6px;justify-content:center}
+    .dot{width:10px;height:10px;border-radius:50%;background:#ddd;display:inline-block;cursor:pointer}
+    .dot.active{background:#4f8cff}
+    .share{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+    a.btn{padding:10px 16px;border-radius:8px;text-decoration:none;color:#fff;font-weight:600}
+    a.wa{background:#25D366}
+    a.email{background:#FF6B81}
+    small.hint{display:block;margin-top:12px;color:#666}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>HAPPY BIRTHDAY ಗೆಳತಿ_💌🫂 🎉</h2>
+
+    <p class="wish" id="wishParagraph">
+      <b>Wishing you a beautiful day filled with joy, warm memories and everything that makes you smile.
+      May this year bring new adventures, good health, and all the success you deserve. Have a wonderful birthday!,
+    </p>
+
+    <div class="carousel" id="carousel">
+      <img id="carouselImage" src="C:\SANJAY_BK\PHOTO_💕\CLG FRIENDS\CS & GANAVI\IMG-20250625-WA0004.jpg" alt="Birthday photo 1">
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" class="ghost">Prev</button>
+      <button id="playPauseBtn">Pause</button>
+      <button id="nextBtn" class="ghost">Next</button>
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+    <div class="share">
+      <a id="waShare" class="btn wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <a id="emailShare" class="btn email" href="#" target="_blank" rel="noopener">Share by Email</a>
+    </div>
+
+    <small class="hint">Tip: put your images (photo1.jpg ... photo5.jpg) in the same folder as this file, or replace with online image URLs.</small>
+  </div>
+
+  <script>
+    const recipientName = "[ಗೆಳತಿ_💌🫂]";
+    const wishText = `Happy Birthday ${recipientName}! 🎂 Wishing you joy, health and many wonderful moments ahead.`;
+    const images = ["C:/SANJAY_BK/PHOTO_💕/CLG FRIENDS/CS & GANAVI/IMG-20250625-WA0004.jpg",
+  "C:/SANJAY_BK/PHOTO_💕/CLG FRIENDS/CS & GANAVI/IMG-20250625-WA0005.jpg",
+  "C:/SANJAY_BK/PHOTO_💕/CLG FRIENDS/CS & GANAVI/IMG-20250625-WA0007.jpg"];
+    const pageUrl = "";
+
+    let index = 0;
+    let playing = true;
+    const imgEl = document.getElementById("carouselImage");
+    const dotsContainer = document.getElementById("dots");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+
+    images.forEach((_, i) => {
+      const d = document.createElement("span");
+      d.className = "dot" + (i===0 ? " active" : "");
+      d.dataset.i = i;
+      d.addEventListener("click", () => { show(i); });
+      dotsContainer.appendChild(d);
+    });
+
+    function show(i){
+      index = (i + images.length) % images.length;
+      imgEl.src = images[index];
+      document.querySelectorAll(".dot").forEach((el, idx) => el.classList.toggle("active", idx===index));
+    }
+
+    document.getElementById("nextBtn").addEventListener("click",()=>show(index+1));
+    document.getElementById("prevBtn").addEventListener("click",()=>show(index-1));
+
+    setInterval(()=>{ if(playing) show(index+1); },3500);
+
+    playPauseBtn.addEventListener("click",()=>{
+      playing=!playing;
+      playPauseBtn.textContent = playing ? "Pause" : "Play";
+    });
+
+    const waHref = "https://wa.me/?text=" + encodeURIComponent(wishText);
+    document.getElementById("waShare").href = waHref;
+
+    const subj = `Happy Birthday ${recipientName}!`;
+    const body = wishText;
+    document.getElementById("emailShare").href="mailto:?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+  </script>
+</body>
+</html>
